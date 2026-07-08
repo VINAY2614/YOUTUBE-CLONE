@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Shorts</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/shorts.css">
+    <style>
+        body {
+            margin: 0;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            overflow-y: scroll;
+        }
+
+        .shorts-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .short {
+            position: relative;
+            width: 360px;
+            height: 640px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #111;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .short video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .controls-overlay {
+            position: absolute;
+            bottom: 20px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+            color: white;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-slider {
+            width: 80px;
+        }
+
+        .info-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 10px;
+            color: white;
+        }
+
+        .info-panel h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .reactions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 14px;
+            align-items: flex-end;
+        }
+
+        .reactions span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .reactions .like::before {
+            content: '👍';
+        }
+
+        .reactions .comment::before {
+            content: '💬';
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shorts-container">
+        <div class="short" data-title="Epic Trick Shot" data-likes="420" data-comments="69">
+            <video src="videos/video-1.mp4" muted playsinline></video>
+            <div class="info-panel">
+                <h3>Allu Arjun</h3>
+            </div>
+            <div class="controls-overlay">
+                <div class="reactions">
+                    <span class="like">973</span>
+                    <span class="comment">229</span>
+                </div>
+                <div class="volume-control">
+                    <button class="mute-toggle">🔇</button>
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+        </div>
+        <div class="short" data-title="Salaar Devaratha Raiser" data-likes="873" data-comments="142">
+            <video src="videos/video-2.mp4" muted playsinline></video>
+            <div class="info-panel">
+                <h3>Netflix India</h3>
+            </div>
+            <div class="controls-overlay">
+                <div class="reactions">
+                    <span class="like">873</span>
+                    <span class="comment">142</span>
+                </div>
+                <div class="volume-control">
+                    <button class="mute-toggle">🔇</button>
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+        </div>
+        <div class="short" data-title="Vijay Maths" data-likes="420" data-comments="69">
+            <video src="videos/video-3.mp4" muted playsinline></video>
+            <div class="info-panel">
+                <h3>VIJAY MATH CHANNEL</h3>
+            </div>
+            <div class="controls-overlay">
+                <div class="reactions">
+                    <span class="like">420</span>
+                    <span class="comment">69</span>
+                </div>
+                <div class="volume-control">
+                    <button class="mute-toggle">🔇</button>
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+        </div>
+        <div class="short" data-title="Sudhakar Atchala" data-likes="873" data-comments="142">
+            <video src="videos/video-4.mp4" muted playsinline></video>
+            <div class="info-panel">
+                <h3>Sudhakar Atchala</h3>
+            </div>
+            <div class="controls-overlay">
+                <div class="reactions">
+                    <span class="like">826</span>
+                    <span class="comment">262</span>
+                </div>
+                <div class="volume-control">
+                    <button class="mute-toggle">🔇</button>
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+        </div>
+        <div class="short" data-title="Marques Brownlee" data-likes="420" data-comments="69">
+            <video src="videos/video-5.mp4" muted playsinline></video>
+            <div class="info-panel">
+                <h3>Marques Brownlee</h3>
+            </div>
+            <div class="controls-overlay">
+                <div class="reactions">
+                    <span class="like">527</span>
+                    <span class="comment">76</span>
+                </div>
+                <div class="volume-control">
+                    <button class="mute-toggle">🔇</button>
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+        </div>
+        <div class="short" data-title="Markplier" data-likes="873" data-comments="142">
+            <video src="videos/video-6.mp4" muted playsinline></video>
+            <div class="info-panel">
+                <h3>Markiplier</h3>
+            </div>
+            <div class="controls-overlay">
+                <div class="reactions">
+                    <span class="like">236</span>
+                    <span class="comment">12</span>
+                </div>
+                <div class="volume-control">
+                    <button class="mute-toggle">🔇</button>
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+        </div>
+        <div class="short" data-title="SSSniperWolf" data-likes="420" data-comments="69">
+            <video src="videos/video-7.mp4" muted playsinline></video>
+            <div class="info-panel">
+                <h3>SSSniperWolf</h3>
+            </div>
+            <div class="controls-overlay">
+                <div class="reactions">
+                    <span class="like">693</span>
+                    <span class="comment">56</span>
+                </div>
+                <div class="volume-control">
+                    <button class="mute-toggle">🔇</button>
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+        </div>
+        <div class="short" data-title="Veritasium" data-likes="873" data-comments="142">
+            <video src="videos/video-8.mp4" muted playsinline></video>
+            <div class="info-panel">
+                <h3>Veritasium</h3>
+            </div>
+            <div class="controls-overlay">
+                <div class="reactions">
+                    <span class="like">387</span>
+                    <span class="comment">47</span>
+                </div>
+                <div class="volume-control">
+                    <button class="mute-toggle">🔇</button>
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+        </div>
+        <div class="short" data-title="CS Dojo" data-likes="420" data-comments="69">
+            <video src="videos/video-9.mp4" muted playsinline></video>
+            <div class="info-panel">
+                <h3>CS Dojo</h3>
+            </div>
+            <div class="controls-overlay">
+                <div class="reactions">
+                    <span class="like">692</span>
+                    <span class="comment">82</span>
+                </div>
+                <div class="volume-control">
+                    <button class="mute-toggle">🔇</button>
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+        </div>
+        <div class="short" data-title="MrBeast" data-likes="873" data-comments="142">
+            <video src="videos/video-10.mp4" muted playsinline></video>
+            <div class="info-panel">
+                <h3>MrBeast</h3>
+            </div>
+            <div class="controls-overlay">
+                <div class="reactions">
+                    <span class="like">926</span>
+                    <span class="comment">347</span>
+                </div>
+                <div class="volume-control">
+                    <button class="mute-toggle">🔇</button>
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+        </div>
+        <!-- Add more shorts as needed -->
+    </div>
+
+    <script>
+        // Volume Controls
+        document.querySelectorAll('.short').forEach(short => {
+            const video = short.querySelector('video');
+            const slider = short.querySelector('.volume-slider');
+            const muteToggle = short.querySelector('.mute-toggle');
+
+            slider.addEventListener('input', () => {
+                video.volume = slider.value;
+                video.muted = video.volume === 0;
+                muteToggle.textContent = video.muted ? '🔇' : '🔊';
+            });
+
+            muteToggle.addEventListener('click', () => {
+                video.muted = !video.muted;
+                muteToggle.textContent = video.muted ? '🔇' : '🔊';
+                slider.value = video.muted ? 0 : video.volume;
+            });
+        });
+
+        // Auto-play next video on scroll
+        const shorts = document.querySelectorAll('.short');
+        const options = {
+            threshold: 0.75
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target.querySelector('video');
+                if (entry.isIntersecting) {
+                    video.play();
+                } else {
+                    video.pause();
+                }
+            });
+        }, options);
+
+        shorts.forEach(short => observer.observe(short));
+
+        // Swipe gesture for mobile
+        let startY = 0;
+        document.addEventListener('touchstart', e => startY = e.touches[0].clientY);
+        document.addEventListener('touchend', e => {
+            const deltaY = e.changedTouches[0].clientY - startY;
+            if (Math.abs(deltaY) > 50) {
+                const direction = deltaY > 0 ? -1 : 1;
+                window.scrollBy({ top: direction * window.innerHeight, behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+
+</html>

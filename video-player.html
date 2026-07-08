@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Video Player</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        video {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            outline: none;
+        }
+
+        .controls-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            top: 0;
+            left: 0;
+            z-index: 2;
+        }
+
+        .zone {
+            flex: 1;
+        }
+
+        .feedback {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .feedback.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="controls-overlay">
+        <div class="zone" id="left-zone"></div>
+        <div class="zone" id="center-zone"></div>
+        <div class="zone" id="right-zone"></div>
+    </div>
+
+    <video id="video" controls autoplay></video>
+
+    <div class="feedback" id="feedback"></div>
+
+    <script>
+        const video = document.getElementById('video');
+        const feedback = document.getElementById('feedback');
+
+        // Load video from query string
+        const urlParams = new URLSearchParams(window.location.search);
+        const videoSrc = urlParams.get('video');
+        if (videoSrc) video.src = videoSrc;
+
+        const showFeedback = (text) => {
+            feedback.textContent = text;
+            feedback.classList.add('show');
+            setTimeout(() => feedback.classList.remove('show'), 600);
+        };
+
+        document.getElementById('left-zone').addEventListener('dblclick', () => {
+            video.currentTime -= 10;
+            showFeedback('⏪ Rewind 10s');
+        });
+
+        document.getElementById('center-zone').addEventListener('dblclick', () => {
+            if (video.paused) {
+                video.play();
+                showFeedback('▶️ Play');
+            } else {
+                video.pause();
+                showFeedback('⏸️ Pause');
+            }
+        });
+
+        document.getElementById('right-zone').addEventListener('dblclick', () => {
+            video.currentTime += 10;
+            showFeedback('⏩ Forward 10s');
+        });
+    </script>
+</body>
+
+</html>
